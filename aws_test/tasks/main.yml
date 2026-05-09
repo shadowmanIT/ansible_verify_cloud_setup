@@ -1,0 +1,10 @@
+---
+- name: AWS | Get current identity
+  amazon.aws.aws_caller_info:
+  register: aws_info
+  delegate_to: localhost
+
+- name: AWS | Show Account Result
+  ansible.builtin.debug:
+    msg: "Successfully connected to AWS Account: {{ aws_info.account }}"
+  delegate_to: localhost

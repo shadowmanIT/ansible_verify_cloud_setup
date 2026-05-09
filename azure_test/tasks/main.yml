@@ -1,0 +1,10 @@
+---
+- name: Azure | List Resource Groups
+  azure.azcollection.azure_rm_resourcegroup_info:
+  register: azure_info
+  delegate_to: localhost
+
+- name: Azure | Show Subscription Result
+  ansible.builtin.debug:
+    msg: "Successfully connected to Azure. Found {{ azure_info.resource_groups | default([]) | length }} resource groups."
+  delegate_to: localhost

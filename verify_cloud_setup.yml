@@ -1,0 +1,28 @@
+---
+- name: Multi-Cloud EE Verification
+  hosts: localhost
+  gather_facts: false
+  connection: local
+
+  tasks:
+    - name: AWS Verification Section
+      block:
+        - name: Run AWS Role
+          ansible.builtin.include_role:
+            name: aws_test
+      rescue:
+        - name: AWS Role Failed
+          ansible.builtin.debug:
+            msg: "AWS tests encountered an error, move to Azure..."
+      ignore_errors: true
+
+    - name: Azure Verification Section
+      block:
+        - name: Run Azure Role
+          ansible.builtin.include_role:
+            name: azure_test
+      rescue:
+        - name: Azure Role Failed
+          ansible.builtin.debug:
+            msg: "Azure tests encountered an error."
+      ignore_errors: true
